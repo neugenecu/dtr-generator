@@ -77,3 +77,14 @@ tr.bad td { background: var(--err-bg); }
 @media (max-width: 720px) { .fac-head { grid-template-columns: 1fr; } }
 .warnbox { background: var(--warn-bg); color: var(--warn); border-radius: 6px; padding: 6px 10px; margin-top: 8px; font-size: .85rem; }
 .foot { max-width: 1200px; margin: 0 auto 30px; padding: 0 18px; }
+.brand { display: flex; align-items: center; gap: 12px; }
+.brand img { border-radius: 8px; }
+.top-actions { display: flex; align-items: center; gap: 10px; }
+.btn.install { background: var(--gold); border-color: var(--gold); color: #1c2420; font-weight: 600; padding: 5px 12px; }
+.badge.off { background: #b45309; }
+@media (max-width: 720px) {
+  .topbar { padding: 12px 14px; flex-wrap: wrap; }
+  .topbar .sub { display: none; }
+  main { padding: 10px; }
+  .card { padding: 14px; }
+}

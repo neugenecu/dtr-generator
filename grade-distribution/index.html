@@ -5,15 +5,30 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Grade Distribution Form Generator</title>
   <meta name="description" content="Make one Faculty Grade Distribution Semestral Report (.xlsx) per faculty from grade matrix files. Works offline.">
+  <meta name="theme-color" content="#0e5c3a">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Grade Dist.">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
   <header class="topbar">
-    <div>
+    <div class="brand">
+      <img src="icons/icon-192.png" alt="" width="36" height="36">
+      <div>
       <h1>Grade Distribution Form Generator</h1>
       <p class="sub">Grade matrices → one Faculty Grade Distribution Semestral Report (.xlsx) per faculty</p>
+      </div>
     </div>
-    <span class="badge" title="Files are read on this computer and never uploaded">Works offline</span>
+    <div class="top-actions">
+      <button class="btn install" id="btnInstall" hidden>Install app</button>
+      <span class="badge" id="net" title="Files are read on this device and never uploaded">Works offline</span>
+    </div>
   </header>
 
   <main>
@@ -21,7 +36,7 @@
     <section class="card">
       <h2><span class="step">1</span> Grade matrix files</h2>
       <p class="muted">Select every grade matrix (<b>one file per section</b>). You can select many at once, or drop them here.
-        Files are read on this computer only.</p>
+        Files are read on this device only.</p>
       <div id="drop" class="drop">
         <label class="btn primary file-btn">
           <input type="file" id="fileInput" multiple accept=".xlsx,.xlsm,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet">
@@ -49,7 +64,7 @@
         </div>
       </div>
       <p class="muted small">Semester and Date of Completion are taken from the matrices (you can change them per faculty below).
-        Settings are saved on this computer.</p>
+        Settings are saved on this device.</p>
     </section>
 
     <!-- 3. Forms -->
@@ -65,6 +80,7 @@
   <footer class="foot muted small">
     Course code, title and section come from the LECTURE sheet; the faculty from “Prepared by”; the grade counts
     from the GPE column of the FG sheet (checked against the Summary sheet). AW and blank grades are not counted.
+    <br><span id="version"></span>
   </footer>
 
   <script src="vendor/xlsx.mini.min.js"></script>

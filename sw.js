@@ -1,5 +1,5 @@
 /* Service worker: caches the whole app so it runs with no internet connection. */
-var CACHE = 'dtr-generator-v1.0.0';
+var CACHE = 'dtr-generator-v1.0.1';
 var ASSETS = [
   './',
   './index.html',
@@ -24,14 +24,18 @@ self.addEventListener('install', function (e) {
 
 self.addEventListener('activate', function (e) {
   e.waitUntil(caches.keys().then(function (keys) {
-    return Promise.all(keys.filter(function (k) { return k !== CACHE; }).map(function (k) { return caches.delete(k); }));
+    // only this app's old caches; the Grade Distribution app keeps its own
+    return Promise.all(keys.filter(function (k) { return k.indexOf('dtr-generator-') === 0 && k !== CACHE; }).map(function (k) { return caches.delete(k); }));
   }).then(function () { return self.clients.claim(); }));
 });
 
 // Cache first (works offline); refresh the cached copy in the background when online.
 self.addEventListener('fetch', function (e) {
-  if (e.request.method !== 'GET' || new URL(e.request.url).origin !== location.origin) return;
-  e.respondWith(caches.match(e.request, { ignoreSearch: true }).then(function (hit) {
+  var url = new URL(e.request.url);
+  if (e.request.method !== 'GET' || url.origin !== location.origin) return;
+  // the Grade Distribution app (sub-folder) has its own service worker and cache
+  if (url.pathname.indexOf('/grade-distribution/') >= 0) return;
+  e.respondWith(caches.open(CACHE).then(function (c) { return c.match(e.request, { ignoreSearch: true }); }).then(function (hit) {
     var net = fetch(e.request).then(function (res) {
       if (res && res.ok) { var copy = res.clone(); caches.open(CACHE).then(function (c) { c.put(e.request, copy); }); }
       return res;

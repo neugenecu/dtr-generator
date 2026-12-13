@@ -1,6 +1,7 @@
 (function () {
   'use strict';
 
+  var APP_VERSION = '1.1.0';
   var GRADES = GDF.GRADES;
   var DEFAULT_INSTITUTE = 'Nursing/ Department of Undergraduate Studies';
   var $ = function (id) { return document.getElementById(id); };
@@ -295,5 +296,41 @@
   }
 
   function renderAll() { renderFiles(); renderForms(); }
+
+  /* ---------------- offline / install ---------------- */
+  var isWeb = location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1';
+  function netBadge() {
+    var b = $('net');
+    if (!navigator.onLine) { b.textContent = 'Offline'; b.classList.add('off'); return; }
+    b.classList.remove('off');
+    b.textContent = 'Works offline';
+  }
+  window.addEventListener('online', netBadge);
+  window.addEventListener('offline', netBadge);
+  netBadge();
+
+  if (isWeb && 'serviceWorker' in navigator) {
+    navigator.serviceWorker.register('sw.js').then(function () {
+      return navigator.serviceWorker.ready;
+    }).then(function () {
+      if (navigator.onLine) $('net').textContent = 'Offline-ready';
+    }).catch(function (e) { console.warn('Service worker registration failed', e); });
+  }
+
+  // "Install app" button (Chrome / Edge on Android, Windows, macOS, ChromeOS)
+  var installEvt = null;
+  window.addEventListener('beforeinstallprompt', function (ev) {
+    ev.preventDefault();
+    installEvt = ev;
+    $('btnInstall').hidden = false;
+  });
+  $('btnInstall').addEventListener('click', function () {
+    if (!installEvt) return;
+    installEvt.prompt();
+    installEvt.userChoice.then(function () { installEvt = null; $('btnInstall').hidden = true; });
+  });
+  window.addEventListener('appinstalled', function () { $('btnInstall').hidden = true; });
+
+  $('version').textContent = 'Version ' + APP_VERSION;
   renderAll();
 })();

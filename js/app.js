@@ -1,7 +1,7 @@
 (function () {
   'use strict';
 
-  var APP_VERSION = '1.0.0';
+  var APP_VERSION = '1.0.1';
   var P = window.DTRParser;
   var MONTHS = P.MONTHS;
   var IGNORE = '__ignore__';

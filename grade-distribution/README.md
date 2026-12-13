@@ -4,13 +4,24 @@ An offline web app that turns CCN **grade matrix** Excel files into the
 **FACULTY GRADE DISTRIBUTION SEMESTRAL REPORT** (.xlsx). It makes one form per faculty,
 listing every subject and section that faculty prepared.
 
-Everything runs in the browser on your computer. No internet is needed, and no file is uploaded.
+Everything runs in the browser on your device. No internet is needed after the first visit, and no file is uploaded.
 
 ## Opening it
 
-Keep this whole `grade-distribution` folder together, then double-click **`index.html`**.
-It opens in Chrome, Edge or Firefox straight from the disk, with no install or server.
-(You can also put the folder on any web host.)
+**Install it (recommended).** Open the app's web address once while online:
+<https://neugenecu.github.io/dtr-generator/grade-distribution/>
+
+* **Windows / Mac / ChromeOS (Chrome or Edge):** click **Install app** at the top right of the page
+  (or the install icon in the address bar).
+* **Android (Chrome):** menu ⋮ → *Install app* / *Add to Home screen*.
+* **iPhone / iPad (Safari):** Share → *Add to Home Screen*.
+
+After the first visit the whole app is stored on the device, so it opens and works with no internet.
+The badge at the top says **Offline-ready** once that is done. When the app is updated and you open it
+online, the new version is downloaded in the background and used from the next launch.
+
+**Or open it from a folder.** Keep this whole `grade-distribution` folder together and double-click
+**`index.html`**. It runs from the disk in Chrome, Edge or Firefox with no install or server.
 
 ## Using it
 
@@ -66,6 +77,9 @@ To change the template, replace the base64 text in `js/template-data.js` with th
 (`base64 -w0 NEW.xlsx`). Labels are found by their text (“Name of Faculty”, “COURSE CODE”,
 “Date of Completion”, …), so they must stay the same.
 
+**After changing any file**, bump `CACHE` in `sw.js` and `APP_VERSION` in `js/app.js` so installed
+copies pick up the update.
+
 ## Files
 
 ```
@@ -75,5 +89,6 @@ js/matrix-parser.js   reads one grade matrix
 js/form-writer.js     fills the template (edits the .xlsx XML so formatting is kept)
 js/app.js             page logic
 js/template-data.js   the built-in template
+sw.js, manifest.webmanifest, icons/   offline cache and install metadata
 vendor/               SheetJS (reading .xlsx) and JSZip, both open source
 ```

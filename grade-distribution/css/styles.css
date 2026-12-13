@@ -1,0 +1,79 @@
+:root {
+  --green: #0e5c3a;
+  --green-2: #0b4a2f;
+  --gold: #f2c200;
+  --bg: #f3f5f4;
+  --card: #fff;
+  --text: #1c2420;
+  --muted: #5f6b65;
+  --line: #d9e0dc;
+  --warn-bg: #fff7e0;
+  --warn: #7a5a00;
+  --err-bg: #fdecec;
+  --err: #9b1c1c;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font: 15px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+.topbar {
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+  padding: 14px 24px; background: var(--green); color: #fff;
+  border-bottom: 4px solid var(--gold);
+}
+.topbar h1 { margin: 0; font-size: 1.25rem; }
+.topbar .sub { margin: 2px 0 0; opacity: .85; font-size: .9rem; }
+.badge { background: rgba(255,255,255,.15); border-radius: 999px; padding: 4px 12px; font-size: .8rem; white-space: nowrap; }
+main { max-width: 1200px; margin: 0 auto; padding: 18px; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 18px 20px; margin-bottom: 16px; }
+.card h2 { margin: 0 0 8px; font-size: 1.1rem; display: flex; align-items: center; gap: 8px; }
+.step { display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--green); color: #fff; font-size: .85rem; }
+.muted { color: var(--muted); }
+.small { font-size: .85rem; }
+.btn {
+  appearance: none; border: 1px solid var(--line); background: #fff; color: var(--text);
+  border-radius: 8px; padding: 8px 14px; font: inherit; cursor: pointer;
+}
+.btn:hover { border-color: var(--green); }
+.btn.primary { background: var(--green); border-color: var(--green); color: #fff; }
+.btn.primary:hover { background: var(--green-2); }
+.btn.ghost { background: transparent; }
+.btn:disabled { opacity: .55; cursor: default; }
+.file-btn { position: relative; overflow: hidden; display: inline-block; }
+.file-btn input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+.drop {
+  display: flex; align-items: center; gap: 14px; flex-wrap: wrap;
+  border: 2px dashed var(--line); border-radius: 10px; padding: 16px; margin: 10px 0;
+}
+.drop.over { border-color: var(--green); background: #eef6f1; }
+.actions { display: flex; gap: 10px; flex-wrap: wrap; margin: 10px 0; }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+@media (max-width: 720px) { .grid2 { grid-template-columns: 1fr; } }
+.field { display: flex; flex-direction: column; gap: 4px; font-weight: 600; font-size: .9rem; }
+.field input[type=text], .field input[type=date] {
+  font: inherit; font-weight: 400; padding: 7px 9px; border: 1px solid var(--line); border-radius: 6px;
+}
+.check { font-weight: 400; display: flex; align-items: center; gap: 6px; }
+.table-wrap { overflow-x: auto; margin-top: 8px; }
+table { border-collapse: collapse; width: 100%; font-size: .85rem; }
+th, td { border: 1px solid var(--line); padding: 4px 6px; text-align: center; vertical-align: middle; }
+th { background: #eef2f0; font-weight: 600; }
+td.l, th.l { text-align: left; }
+td input.fac { width: 100%; min-width: 160px; font: inherit; padding: 3px 5px; border: 1px solid var(--line); border-radius: 4px; }
+tr.off td { opacity: .45; }
+tr.bad td { background: var(--err-bg); }
+.note { font-size: .8rem; text-align: left; }
+.note .w { color: var(--warn); }
+.note .e { color: var(--err); font-weight: 600; }
+.link { background: none; border: 0; color: var(--green); cursor: pointer; text-decoration: underline; padding: 0; font: inherit; }
+.x { background: none; border: 0; color: var(--muted); cursor: pointer; font-size: 1.1rem; line-height: 1; }
+.x:hover { color: var(--err); }
+.fac-card { border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; margin-top: 14px; }
+.fac-card h3 { margin: 0 0 8px; font-size: 1.05rem; }
+.fac-head { display: grid; grid-template-columns: 1.4fr 1fr auto; gap: 12px; align-items: end; }
+@media (max-width: 720px) { .fac-head { grid-template-columns: 1fr; } }
+.warnbox { background: var(--warn-bg); color: var(--warn); border-radius: 6px; padding: 6px 10px; margin-top: 8px; font-size: .85rem; }
+.foot { max-width: 1200px; margin: 0 auto 30px; padding: 0 18px; }

@@ -6,6 +6,9 @@ into FEU **TIME RECORD (DTR)** PDFs, one per reviewer per month.
 Everything runs on the phone: the Excel file is read and the PDF is drawn in the browser.
 Nothing is uploaded anywhere.
 
+> **Also in this repository:** [`grade-distribution/`](grade-distribution/README.md), an offline
+> Grade Distribution Form Generator (grade matrices → one .xlsx form per faculty).
+
 ## Using it
 
 1. **Schedule file** – pick the `In-house Review Schedule` `.xlsx`.

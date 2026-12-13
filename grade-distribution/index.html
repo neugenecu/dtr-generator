@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Grade Distribution Form Generator</title>
+  <meta name="description" content="Make one Faculty Grade Distribution Semestral Report (.xlsx) per faculty from grade matrix files. Works offline.">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <h1>Grade Distribution Form Generator</h1>
+      <p class="sub">Grade matrices → one Faculty Grade Distribution Semestral Report (.xlsx) per faculty</p>
+    </div>
+    <span class="badge" title="Files are read on this computer and never uploaded">Works offline</span>
+  </header>
+
+  <main>
+    <!-- 1. Matrices -->
+    <section class="card">
+      <h2><span class="step">1</span> Grade matrix files</h2>
+      <p class="muted">Select every grade matrix (<b>one file per section</b>). You can select many at once, or drop them here.
+        Files are read on this computer only.</p>
+      <div id="drop" class="drop">
+        <label class="btn primary file-btn">
+          <input type="file" id="fileInput" multiple accept=".xlsx,.xlsm,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet">
+          Choose matrix files…
+        </label>
+        <span class="muted">or drag &amp; drop .xlsx files</span>
+      </div>
+      <p id="status" class="muted small" aria-live="polite"></p>
+      <div id="fileTable"></div>
+      <div class="actions" id="fileActions" hidden>
+        <button class="btn ghost" id="btnClear">Remove all files</button>
+      </div>
+    </section>
+
+    <!-- 2. Settings -->
+    <section class="card">
+      <h2><span class="step">2</span> Form settings</h2>
+      <div class="grid2">
+        <label class="field">Institute / Department
+          <input type="text" id="setInstitute">
+        </label>
+        <div class="field">TOTAL NO. D &amp; F (TNDF) counts
+          <label class="check"><input type="checkbox" id="setDPlus"> D+, D and F</label>
+          <span class="muted small">Unchecked: D and F only.</span>
+        </div>
+      </div>
+      <p class="muted small">Semester and Date of Completion are taken from the matrices (you can change them per faculty below).
+        Settings are saved on this computer.</p>
+    </section>
+
+    <!-- 3. Forms -->
+    <section class="card" id="formsCard" hidden>
+      <h2><span class="step">3</span> Grade distribution forms <span class="muted" id="formsCount"></span></h2>
+      <div class="actions">
+        <button class="btn primary" id="btnAll">Download all forms</button>
+      </div>
+      <div id="forms"></div>
+    </section>
+  </main>
+
+  <footer class="foot muted small">
+    Course code, title and section come from the LECTURE sheet; the faculty from “Prepared by”; the grade counts
+    from the GPE column of the FG sheet (checked against the Summary sheet). AW and blank grades are not counted.
+  </footer>
+
+  <script src="vendor/xlsx.mini.min.js"></script>
+  <script src="vendor/jszip.min.js"></script>
+  <script src="js/template-data.js"></script>
+  <script src="js/matrix-parser.js"></script>
+  <script src="js/form-writer.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

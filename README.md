@@ -6,8 +6,10 @@ into FEU **TIME RECORD (DTR)** PDFs, one per reviewer per month.
 Everything runs on the phone: the Excel file is read and the PDF is drawn in the browser.
 Nothing is uploaded anywhere.
 
-> **Also in this repository:** [`grade-distribution/`](grade-distribution/README.md), an offline
-> Grade Distribution Form Generator (grade matrices → one .xlsx form per faculty).
+> **Also in this repository:** [`grade-distribution/`](grade-distribution/README.md), an installable offline
+> Grade Distribution Form Generator (grade matrices → one .xlsx form per faculty), at
+> <https://neugenecu.github.io/dtr-generator/grade-distribution/>. It has its own service worker and cache;
+> the DTR service worker leaves that folder alone.
 
 ## Using it
 

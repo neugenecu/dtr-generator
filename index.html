@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>DTR Generator</title>
+  <meta name="description" content="Generate Daily Time Record PDFs from the in-house review schedule. Works offline.">
+  <meta name="theme-color" content="#0e5c3a">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="DTR">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <img src="icons/icon-192.png" alt="" width="32" height="32">
+      <div>
+        <h1>DTR Generator</h1>
+        <p class="sub">In-house review schedule → Time Record PDF</p>
+      </div>
+    </div>
+    <span id="net" class="badge" title="Everything runs on this device">Offline-ready</span>
+  </header>
+
+  <main>
+    <!-- 1. Import -->
+    <section class="card" id="importCard">
+      <h2><span class="step">1</span> Schedule file</h2>
+      <p id="fileInfo" class="muted">No schedule loaded yet. Pick the In-house Review Schedule Excel file (.xlsx).</p>
+      <label class="btn primary file-btn">
+        <input type="file" id="fileInput" accept=".xlsx,.xlsm,.xls,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel">
+        <span id="fileBtnText">Choose Excel file</span>
+      </label>
+      <div id="warnings"></div>
+    </section>
+
+    <!-- 2. Generate -->
+    <section class="card" id="genCard" hidden>
+      <h2><span class="step">2</span> Generate DTR</h2>
+      <div class="grid2">
+        <label class="field">Reviewer
+          <select id="selReviewer"></select>
+        </label>
+        <label class="field">Month
+          <select id="selMonth"></select>
+        </label>
+      </div>
+      <div id="preview"></div>
+      <div class="actions">
+        <button class="btn primary" id="btnDownload">Download PDF</button>
+        <button class="btn" id="btnShare" hidden>Share / Save…</button>
+      </div>
+      <details class="sub-card">
+        <summary>Generate all DTRs at once (ZIP)</summary>
+        <label class="field">Months
+          <select id="selAllMonth"></select>
+        </label>
+        <p class="muted small" id="allInfo"></p>
+        <button class="btn" id="btnAll">Download ZIP</button>
+      </details>
+    </section>
+
+    <!-- 3. Mapping -->
+    <section class="card" id="mapCard" hidden>
+      <details>
+        <summary><h2><span class="step">3</span> Session codes → Reviewers</h2></summary>
+        <p class="muted small">Codes in the schedule (e.g. MCN1, CHN2) are matched automatically to the Subject / Reviewers table.
+          Change any row that is wrong — your choice is saved on this device and applied to that code in every sheet.</p>
+        <div id="mapping"></div>
+        <button class="btn ghost small-btn" id="btnResetMap">Reset saved corrections</button>
+      </details>
+    </section>
+
+    <!-- 4. Names -->
+    <section class="card" id="namesCard" hidden>
+      <details>
+        <summary><h2><span class="step">4</span> Names printed on the DTR</h2></summary>
+        <p class="muted small">Enter each reviewer's full name as it should appear on the “Name” and “Signature” lines.</p>
+        <div id="names"></div>
+      </details>
+    </section>
+
+    <!-- 5. Settings -->
+    <section class="card">
+      <details id="settingsDetails">
+        <summary><h2><span class="step">⚙</span> Form settings</h2></summary>
+        <label class="field">Institute of …
+          <input type="text" id="setInstitute" autocomplete="off">
+        </label>
+        <label class="field">Dean (printed above the “Dean” line)
+          <input type="text" id="setDean" autocomplete="off" placeholder="Taken from the Excel “Approved by” when blank">
+        </label>
+        <label class="check"><input type="checkbox" id="setSignName"> Print the faculty name above the “Signature” line</label>
+        <div class="actions">
+          <button class="btn ghost" id="btnResetSettings">Restore defaults</button>
+          <button class="btn danger" id="btnClearAll">Erase all saved data</button>
+        </div>
+      </details>
+    </section>
+
+    <p class="foot muted small">All processing happens on this device. Nothing is uploaded.<br>
+      <span id="version"></span></p>
+  </main>
+
+  <div id="toast" role="status" aria-live="polite"></div>
+
+  <script src="vendor/xlsx.mini.min.js"></script>
+  <script src="vendor/jspdf.umd.min.js"></script>
+  <script src="vendor/jszip.min.js"></script>
+  <script src="js/logo.js"></script>
+  <script src="js/parser.js"></script>
+  <script src="js/dtr-pdf.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
